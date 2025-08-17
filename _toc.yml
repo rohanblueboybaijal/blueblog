@@ -1,0 +1,11 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: intro
+parts:
+  - caption: Reinforcement Learning
+    chapters:
+    - file: 01-reinforcement-learning/performance-difference-lemma
+# - file: notebooks
+# - file: markdown-notebooks

@@ -37,3 +37,40 @@ Notice that this is very similar to the term we started with - there is an addit
 $$
 J(\pi_1) - J(\pi_2) = \sum_{h=0}^{\infty} \gamma^h \underset{s, a \sim d_h^{\pi_1} . \pi_1 }{\mathbb{E}}[A^{\pi_2}(s,a)]
 $$
+
+## Performance Difference Lemma (Finite Horizon)
+
+$$
+J(\pi) - J(\pi') = \underset{s_0 \sim \mu_0}{\mathbb{E}}[V_0^{\pi}(s_0) - V_0^{\pi'}(s_0)] \\
+
+= \underset{s_{\mu_0}}{\mathbb{E}} \bigl[ \underset{a_0 \sim \pi_0(.|s)}{\mathbb{E}} [Q_0^{\pi}(s_0, a_0)] - V_0^{\pi'}(s_0) \bigr] \\ 
+
+= \underbrace{\underset{s_0 \sim \mu_0}{\mathbb{E}} \Bigl[ \underset{a_0 \sim \pi_0(.|s)}{\mathbb{E}} [Q_0^{\pi}(s_0, a_0) - Q_0^{\pi'}(s_0, a_0)] \Bigr]}_{\text{term 1}} \\ 
+
++ \underbrace{\underset{s_0 \sim \mu_0}{\mathbb{E}} \Bigl[ \underset{a_0 \sim \pi_0(.|s)}{\mathbb{E}} [Q_0^{\pi'}(s_0, a_0) - V_0^{\pi'}(s_0)] \Bigr]}_{\text{term 2}}
+
+$$
+
+$$
+\text{term 2} = \underset{s_0, a_0 \sim \mu_0, \pi_0(.|s_0)}{\mathbb{E}}[A_0^{\pi'}(s_0, a_0)]
+$$
+
+Now we will expand term-1. Let’s expand the Q terms 
+
+$$
+Q_0^{\pi}(s_0,a_0) - Q_0^{\pi'}(s_0,a_0) = \cancel{r(s_0, a_0)} + V_1^{\pi}(s_1) - \cancel{r(s_0, a_0)} - V_1^{\pi'}(s_1)
+$$
+
+$$
+\underset{s_0 \sim \mu_0}{\mathbb{E}} \Bigl[ \underset{a_0 \sim \pi_0(.|s)}{\mathbb{E}} [Q_0^{\pi}(s_0, a_0) - Q_0^{\pi'}(s_0, a_0)] \Bigr] = \underset{s_0 \sim \mu_0}{\mathbb{E}}\Bigl[ \underset{a_0 \sim \pi_0(.|s_0)}{\mathbb{E}} \bigl[ \underset{s_1 \sim P(s_1|s_0,a_0)}{\mathbb{E}}[V_1^{\pi}(s_1) - V_1^{\pi'}(s_1)] \bigr] \Bigr] \\ 
+
+= \underset{s_1 \sim \mu_1}{\mathbb{E}}[V_1^{\pi}(s_1) - V_1^{\pi'}(s_1)]
+$$
+
+where $\mu_1(s_1) = \sum_{s_0 \sim \mu_0} \sum_{a_0 \sim \pi_0(.|s_0)} P(s_1|s_0, a_0)$ 
+
+We are now seeing a recursive equation. This is the same as the term we started with but now we are at a new state distribution
+
+$$
+J(\pi) - J(\pi') = \sum_{h=0}^{H-1} \underset{s_h, a_h \sim \mu_h . \pi_h}{\mathbb{E}}[A_h^{\pi'}(s_h, a_h)]
+$$
